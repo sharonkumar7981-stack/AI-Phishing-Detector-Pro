@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Analytics Dashboard</h1>
+
+<div class="card">
+
+<h2>Overall Statistics</h2>
+
+<table>
+
+<tr>
+    <th>Metric</th>
+    <th>Value</th>
+</tr>
+
+<tr>
+    <td>Total Emails Scanned</td>
+    <td>{{ stats.total }}</td>
+</tr>
+
+<tr>
+    <td>Phishing Emails</td>
+    <td>{{ stats.phishing }}</td>
+</tr>
+
+<tr>
+    <td>Legitimate Emails</td>
+    <td>{{ stats.legitimate }}</td>
+</tr>
+
+<tr>
+    <td>Phishing Rate</td>
+    <td>{{ stats.rate }}%</td>
+</tr>
+
+</table>
+
+<br>
+
+<a href="/">
+    <button>⬅ Back to Scanner</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

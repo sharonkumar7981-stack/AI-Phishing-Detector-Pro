@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan History</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Scan History</h1>
+
+<table>
+
+<tr>
+
+<th>Prediction</th>
+
+<th>Confidence</th>
+
+<th>Time</th>
+
+</tr>
+
+{% for scan in scans %}
+
+<tr>
+
+<td>{{ scan[0] }}</td>
+
+<td>{{ scan[1] }}%</td>
+
+<td>{{ scan[2] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">
+
+<button>
+
+⬅ Back
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

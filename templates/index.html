@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Phishing Detector Pro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="theme-toggle">
+
+    <button id="themeBtn" onclick="toggleTheme()">
+
+        🌙
+
+    </button>
+
+</div>
+
+       <div class="banner">
+    <img src="{{ url_for('static', filename='css/images/banner.jpg.png') }}"
+         alt="AI Phishing Detector Pro Banner">
+</div>
+
+        <p>
+            Analyze suspicious emails using Artificial Intelligence
+        </p>
+
+    </header>
+
+
+    <div class="card">
+
+        <form action="/predict"
+      method="POST"
+      enctype="multipart/form-data">
+
+            <label>
+
+                Paste Email
+
+            </label>
+
+            <textarea
+                name="email"
+                placeholder="Paste the complete email here..."
+                required>{{ email if email else "" }}</textarea>
+                <br><br>
+
+    <label><b>📂 Upload Email File (.txt)</b></label>
+
+    <input
+        type="file"
+        name="email_file"
+        accept=".txt">
+    
+        <br>
+
+     <div class="button-group">
+
+    <button
+        type="submit"
+        class="main-btn"
+        onclick="showLoader()">
+
+        🔍 Analyze Email
+
+    </button>
+
+    <div id="loader" style="display:none;">
+
+        <br>
+
+        Analyzing Email...
+
+    </div>
+
+    <a href="/analytics" class="main-btn">
+
+        📊 Analytics
+
+    </a>
+
+    <a href="/history" class="main-btn">
+
+        📜 View Scan History
+
+    </a>
+
+</div>
+
+</form>
+
+</div>
+
+
+{% if prediction %}
+
+<div class="card">
+
+    <h2>Prediction</h2>
+
+    <h3>{{ prediction }}</h3>
+
+    <br>
+
+    <strong>Confidence</strong>
+
+    <div class="progress">
+
+        <div
+            class="progress-bar"
+
+            style="width: {{ confidence_value }}%;">
+
+            {{ confidence }}
+
+        </div>
+    <div class="card score-card">
+
+    <h2>🛡 Overall Security Score</h2>
+
+    <h1>{{ security_score }}/100</h1>
+
+    {% if security_score >= 80 %}
+
+        <p>🟢 Safe Email</p>
+
+    {% elif security_score >= 50 %}
+
+        <p>🟡 Needs Attention</p>
+
+    {% else %}
+
+        <p>🔴 Dangerous Email</p>
+
+    {% endif %}
+
+</div>
+
+    </div>
+
+    <br>
+
+    <h3>Threat Level</h3>
+
+{% if risk == "LOW" %}
+
+<div class="threat low">
+
+🟢 LOW
+
+</div>
+
+{% elif risk == "MEDIUM" %}
+
+<div class="threat medium">
+
+🟡 MEDIUM
+
+</div>
+
+{% else %}
+
+<div class="threat high">
+
+🔴 HIGH
+
+</div>
+
+{% endif %}
+    </div>
+
+    <br>
+
+    <strong>Scan Time</strong>
+
+    <p>
+
+        {{ scan_time }}
+
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>AI Explanation</h2>
+
+    <p>
+
+        {{ explanation }}
+
+    </p>
+
+</div>
+
+{% if recommendations %}
+
+<div class="card">
+
+    <h2>🛡 Security Recommendations</h2>
+
+    <ul>
+        {% for item in recommendations %}
+            <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+{% endif %}
+
+<div class="card">
+
+    <h2>Scan Statistics</h2>
+
+    <table>
+
+        <tr>
+
+            <td>Email Length</td>
+
+            <td>{{ email_length }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>URLs Found</td>
+
+            <td>{{ url_count }}</td>
+
+        </tr>
+
+        <tr>
+
+            <td>Suspicious Words</td>
+
+            <td>{{ suspicious_count }}</td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+<div class="card">
+
+    <h2>Suspicious Indicators</h2>
+
+    {% if reasons %}
+
+    <ul>
+
+        {% for reason in reasons %}
+
+        <li>{{ reason }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    {% else %}
+
+    <p>No suspicious indicators found.</p>
+
+    {% endif %}
+
+</div>
+<div class="card">
+
+    <h2>Suspicious Keywords</h2>
+
+    {% if found_words %}
+
+    <div class="keywords">
+
+        {% for word in found_words %}
+
+            <span class="keyword">{{ word }}</span>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+        <p>No suspicious keywords detected.</p>
+
+    {% endif %}
+
+</div>
+<div class="card">
+
+    <h3>🌐 URL Analysis</h3>
+
+    {% if url_analysis %}
+
+    <table>
+
+        <tr>
+            <th>URL</th>
+            <th>Issues Found</th>
+        </tr>
+
+        {% for item in url_analysis %}
+
+        <tr>
+
+            <td>{{ item.url }}</td>
+
+            <td>
+
+                {% if item.issues %}
+
+                    <ul>
+
+                    {% for issue in item.issues %}
+
+                        <li>{{ issue }}</li>
+
+                    {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    ✅ Safe
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <h3>URL Risk Score : {{ url_risk }}/100</h3>
+
+    {% else %}
+
+    <p>No URLs detected.</p>
+
+    {% endif %}
+
+</div>
+
+
+<div class="card buttons">
+
+    <button onclick="window.print()">
+
+        🖨 Print Report
+
+    </button>
+
+    <button onclick="copyReport()">
+
+        📋 Copy Report
+
+    </button>
+      <a href="/download-report">
+        <button type="button">
+            📄 Download PDF Report
+        </button>
+    </a>
+
+    <button onclick="window.location.href='/'">
+
+        🔄 New Scan
+
+    </button>
+
+</div>
+
+{% endif %}
+
+<footer>
+
+    <hr>
+
+    <p>
+
+        AI Phishing Detector Pro v1.0
+
+    </p>
+
+    <p>
+
+        Built using Python • Flask • Machine Learning • Scikit-learn
+
+    </p>
+
+</footer>
+
+</div>
+
+<script>
+
+function copyReport(){
+
+    let report = `
+Prediction: {{ prediction }}
+
+Confidence: {{ confidence }}
+
+Risk Level: {{ risk }}
+
+URLs Found: {{ url_count }}
+
+Suspicious Words: {{ suspicious_count }}
+`;
+
+    navigator.clipboard.writeText(report);
+
+    alert("Report copied successfully!");
+
+}
+
+</script>
+  
+<script>
+
+function showLoader(){
+
+document.getElementById("loader").style.display="block";
+
+}
+
+</script>
+
+<script>
+function toggleTheme(){
+
+    document.body.classList.toggle("light-mode");
+
+    let btn=document.getElementById("themeBtn");
+
+    if(document.body.classList.contains("light-mode")){
+
+        btn.innerHTML="☀️";
+
+    }
+
+    else{
+
+        btn.innerHTML="🌙";
+
+    }
+
+}
+</script>
+
+</body>
+
+<footer style="text-align:center; margin-top:40px; color:#888;">
+    AI Phishing Detector • Developed by Sharon Kumar • 2026
+</footer>
+
+</html>
