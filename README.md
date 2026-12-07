@@ -86,20 +86,6 @@ pip install -r requirements.txt
 
 python app.py
 ```
-
----
-
-## 📸 Screenshots
-
-(Add screenshots of your project here.)
-
-- Home Page
-- Phishing Detection
-- Legitimate Email Detection
-- Analytics Dashboard
-- Scan History
-- Dark Mode
-
 ---
 
 ## 🔮 Future Improvements
@@ -107,7 +93,6 @@ python app.py
 - Email Header Analysis
 - Browser Extension
 - Real-time Email Scanning
-- Multi-language Support
 - Cloud Deployment
 
 ---
